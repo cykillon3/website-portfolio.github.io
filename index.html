@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talha — Avatar Commissions</title>
+<meta name="description" content="Custom VRChat avatars, Resonite avatars and Live2D models by Talha.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef0f7; --surface:#fff; --ink:#1a1e3c; --muted:#5b6088;
+  --blue:#3b4bff; --mint:#7fe0c3; --pink:#ff8fa3; --line:#d5d9ea;
+  --head:"Bricolage Grotesque","Trebuchet MS",sans-serif;
+  --body:"Figtree","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#12142a;--surface:#1c1f3d;--ink:#eceefb;--muted:#a3a8cf;--blue:#8b96ff;--line:#2e3260}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 var(--body)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 1.25rem}
+
+/* nav */
+header.top{display:flex;justify-content:space-between;align-items:center;padding:1.1rem 0}
+.logo{font:800 1.25rem var(--head);text-decoration:none}
+nav a{margin-left:1.4rem;text-decoration:none;font-weight:500;color:var(--muted)}
+nav a:hover{color:var(--ink)}
+
+/* hero: Blender-viewport grid with axis lines */
+.hero{position:relative;padding:5rem 0 4.5rem;overflow:hidden;
+  background:
+    linear-gradient(90deg,transparent calc(50% - 1px),rgba(255,92,92,.5) 50%,transparent calc(50% + 1px)) 0 0/100% 100% no-repeat,
+    linear-gradient(0deg,transparent calc(100% - 3px),rgba(80,200,120,.55) calc(100% - 2px),transparent calc(100% - 1px)) 0 0/100% 100% no-repeat,
+    linear-gradient(var(--line) 1px,transparent 1px) 0 0/48px 48px,
+    linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/48px 48px;
+  border-bottom:1px solid var(--line)}
+.hero h1{font:800 clamp(3rem,10vw,7rem)/.95 var(--head);letter-spacing:-.03em;margin:0 0 1.25rem;max-width:11ch}
+.hero p{max-width:34rem;font-size:1.2rem;color:var(--muted);margin:0 0 2rem;background:var(--bg);display:inline-block;padding:.2rem .4rem .2rem 0}
+.btn{display:inline-block;padding:.8rem 1.4rem;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid var(--ink);margin-right:.6rem}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn:hover{transform:translateY(-2px)}
+.btn{transition:transform .15s}
+
+/* work */
+section{padding:4rem 0}
+h2{font:700 clamp(1.8rem,4vw,2.6rem)/1.1 var(--head);margin:0 0 .5rem;letter-spacing:-.02em}
+.sub{color:var(--muted);margin:0 0 1.75rem;max-width:36rem}
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.75rem}
+.filters button{font:500 1rem var(--body);padding:.5rem 1.1rem;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1.5rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.thumb{aspect-ratio:4/5;background:var(--c1);position:relative;display:grid;place-items:center;overflow:hidden}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.thumb .ph{font:800 4rem var(--head);color:rgba(255,255,255,.7)}
+.body{padding:1rem 1.15rem 1.25rem}
+.body h3{font:700 1.2rem var(--head);margin:0 0 .25rem}
+.body p{margin:0 0 .75rem;color:var(--muted);font-size:.98rem}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem;margin:0;padding:0;list-style:none}
+.tags li{font-size:.85rem;padding:.15rem .65rem;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+.tags li.kind{background:var(--mint);border-color:var(--mint);color:#10352b;font-weight:600}
+.card a.more{display:inline-block;margin-top:.8rem;font-weight:600;color:var(--blue)}
+.empty{color:var(--muted)}
+
+/* services */
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.5rem}
+.services div{border-left:4px solid var(--blue);padding-left:1rem}
+.services div:nth-child(2){border-color:var(--mint)}
+.services div:nth-child(3){border-color:var(--pink)}
+.services h3{font:700 1.2rem var(--head);margin:0 0 .3rem}
+.services p{margin:0;color:var(--muted)}
+
+footer{border-top:1px solid var(--line);padding:3rem 0 4rem}
+footer .links a{margin-right:1.4rem;font-weight:600}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="#top">Talha</a>
+    <nav aria-label="Main"><a href="#work">Work</a><a href="#services">Services</a><a href="#contact">Contact</a></nav>
+  </header>
+</div>
+
+<main id="top">
+  <div class="hero"><div class="wrap">
+    <h1>Avatars made to be worn.</h1>
+    <p>I model, rig and set up custom VRChat avatars, Resonite avatars and Live2D models for creators and VR regulars.</p>
+    <div><a class="btn primary" href="#work">See commissions</a><a class="btn" href="#contact">Order an avatar</a></div>
+  </div></div>
+
+  <section id="work"><div class="wrap">
+    <h2>Commissions</h2>
+    <p class="sub">Finished avatars made for clients. Filter by platform.</p>
+    <div class="filters" id="filters" role="group" aria-label="Filter by platform"></div>
+    <div class="grid" id="grid" aria-live="polite"></div>
+  </div></section>
+
+  <section id="services"><div class="wrap">
+    <h2>What I make</h2>
+    <p class="sub">Every avatar is built to your reference and tested in-platform before delivery.</p>
+    <div class="services">
+      <div><h3>VRChat avatars</h3><p>Modeled, rigged and set up in Unity with PhysBones, toggles and optimized for performance.</p></div>
+      <div><h3>Resonite avatars</h3><p>Avatars prepared for Resonite, with full-body or desktop setups.</p></div>
+      <div><h3>Live2D models</h3><p>Layered and rigged 2D models ready for VTubing and streaming.</p></div>
+    </div>
+  </div></section>
+</main>
+
+<footer id="contact"><div class="wrap">
+  <h2>Order an avatar</h2>
+  <p class="sub">Send your references and what platform you need. I reply with a quote and timeline.</p>
+  <p class="links">
+    <!-- EDIT: replace these links with your own -->
+    <a href="https://www.fiverr.com/YOUR_USERNAME">Fiverr</a>
+    <a href="https://www.youtube.com/@YOUR_CHANNEL">YouTube (L3D)</a>
+    <a href="mailto:you@example.com">Email</a>
+    <a href="https://discord.com/users/YOUR_ID">Discord</a>
+  </p>
+</div></footer>
+
+<script>
+/* ============ EDIT YOUR COMMISSIONS HERE ============
+   type: "VRChat" | "Resonite" | "Live2D"
+   image: path to a file in your repo, e.g. "images/avatar1.jpg" (leave "" for a colored placeholder)
+   link: optional URL (a video, a gallery, the client's post)  */
+const commissions = [
+  {title:"Avatar name 1", type:"VRChat",   desc:"Short description of the commission.", tags:["Quest-ready","PhysBones"], image:"", link:"", color:"#3b4bff"},
+  {title:"Avatar name 2", type:"VRChat",   desc:"Short description of the commission.", tags:["Custom toggles"],           image:"", link:"", color:"#7a5cff"},
+  {title:"Avatar name 3", type:"Resonite", desc:"Short description of the commission.", tags:["Full-body"],                image:"", link:"", color:"#18a58a"},
+  {title:"Avatar name 4", type:"Resonite", desc:"Short description of the commission.", tags:["Desktop"],                  image:"", link:"", color:"#e0507a"},
+  {title:"Model name 5",  type:"Live2D",   desc:"Short description of the commission.", tags:["Streaming","Expressions"],  image:"", link:"", color:"#d9822b"},
+  {title:"Model name 6",  type:"Live2D",   desc:"Short description of the commission.", tags:["Full-body rig"],            image:"", link:"", color:"#2f7fd1"}
+];
+/* ==================================================== */
+
+const grid=document.getElementById("grid"), filters=document.getElementById("filters");
+const types=["All",...new Set(commissions.map(c=>c.type))];
+let active="All";
+
+function el(tag,attrs={},kids=[]){
+  const e=document.createElement(tag);
+  for(const k in attrs){ if(k==="text") e.textContent=attrs[k]; else e.setAttribute(k,attrs[k]); }
+  kids.forEach(x=>e.appendChild(x)); return e;
+}
+function render(){
+  grid.replaceChildren();
+  const list=commissions.filter(c=>active==="All"||c.type===active);
+  if(!list.length){ grid.appendChild(el("p",{class:"empty",text:"No commissions in this category yet."})); return; }
+  list.forEach(c=>{
+    const thumb=el("div",{class:"thumb",style:"--c1:"+c.color});
+    if(c.image) thumb.appendChild(el("img",{src:c.image,alt:c.title+" — "+c.type+" avatar",loading:"lazy"}));
+    else thumb.appendChild(el("span",{class:"ph","aria-hidden":"true",text:c.title.charAt(0)}));
+    const tags=el("ul",{class:"tags"},[el("li",{class:"kind",text:c.type}),...c.tags.map(t=>el("li",{text:t}))]);
+    const body=el("div",{class:"body"},[el("h3",{text:c.title}),el("p",{text:c.desc}),tags]);
+    if(c.link) body.appendChild(el("a",{class:"more",href:c.link,target:"_blank",rel:"noopener",text:"View more"}));
+    grid.appendChild(el("article",{class:"card"},[thumb,body]));
+  });
+}
+types.forEach(t=>{
+  const b=el("button",{type:"button","aria-pressed":t===active?"true":"false",text:t});
+  b.addEventListener("click",()=>{
+    active=t;
+    filters.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.textContent===t?"true":"false"));
+    render();
+  });
+  filters.appendChild(b);
+});
+render();
+</script>
+</body>
+</html>
